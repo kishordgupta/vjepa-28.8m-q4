@@ -31,9 +31,9 @@ GPU memory was measured in PyTorch in 32-bit floats and leaves out what PyTorch 
 
 ## Demo
 
-Open **https://kishordgupta.github.io/vjepa-28.8m-q4/** (20.7 MB to load, with the model inside the page). Drop in a picture or use the camera. Everything runs in the browser and nothing is uploaded.
+Open **https://kishordgupta.github.io/vjepa-28.8m-q4/** (about 15 MB to load, with the model inside the page). Drop in a picture or use the camera. Everything runs in the browser and nothing is uploaded.
 
-To use it without internet, download `index.html` and open it from your computer.
+To use it without internet, download `index.html` (20.7 MB) and open it from your computer.
 
 On 500 validation images it gave the same best match as the Python version on every one. It was tested in Chrome on a Mac. It uses the graphics chip where the browser supports WebGPU, and the processor otherwise.
 
