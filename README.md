@@ -42,7 +42,7 @@ GPU memory was measured in PyTorch in 32-bit floats and leaves out what PyTorch 
 Measured on a Jetson AGX Orin Developer Kit in 30 W mode, with TensorRT 10.16 and PyTorch 2.14. Accuracy is on all 50,000 official validation images, run on the board.
 
 - Times are medians for the model alone. Opening and resizing a JPEG adds about 8 ms.
-- Power is for the whole module while it handles one picture after another. Idle is 6.8 W.
+- Power is the sum of the rails that `tegrastats` reports while the board handles one picture after another. Idle is 6.8 W.
 - In TensorRT the model takes about 146 MB of memory and loads in 0.2 s, after a one-time build of about 2 minutes on the board.
 - For 16-bit TensorRT, keep the attention softmax in 32-bit. With everything in 16-bit, top-1 accuracy drops to 80.60%.
 - The TensorRT version was made from an ONNX export, which is not included here.
