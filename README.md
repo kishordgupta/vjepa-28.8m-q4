@@ -29,6 +29,24 @@ Measured with `model.safetensors` on all 50,000 official validation images, one 
 
 GPU memory was measured in PyTorch in 32-bit floats and leaves out what PyTorch itself takes.
 
+## On a Jetson AGX Orin
+
+| How it runs | 1 picture | 16 pictures at once | Power | Top-1 accuracy |
+|---|---|---|---|---|
+| **TensorRT, 16-bit** | **5.4 ms** | 265 per second | 13.8 W | **81.14%** |
+| TensorRT, 32-bit | 9.9 ms | 144 per second | 15.8 W | 81.15% |
+| PyTorch, 16-bit | 19.7 ms | 138 per second | 11.9 W | 81.16% |
+| PyTorch, 32-bit | 30.5 ms | 39 per second | 15.1 W | not measured |
+| PyTorch, processor only, 32-bit | 144 ms | not measured | 13.8 W | not measured |
+
+Measured on a Jetson AGX Orin Developer Kit in 30 W mode, with TensorRT 10.16 and PyTorch 2.14. Accuracy is on all 50,000 official validation images, run on the board.
+
+- Times are medians for the model alone. Opening and resizing a JPEG adds about 8 ms.
+- Power is for the whole module while it handles one picture after another. Idle is 6.8 W.
+- In TensorRT the model takes about 146 MB of memory and loads in 0.2 s, after a one-time build of about 2 minutes on the board.
+- For 16-bit TensorRT, keep the attention softmax in 32-bit. With everything in 16-bit, top-1 accuracy drops to 80.60%.
+- The TensorRT version was made from an ONNX export, which is not included here.
+
 ## Demo
 
 Open **https://kishordgupta.github.io/vjepa-28.8m-q4/** (about 15 MB to load, with the model inside the page). Drop in a picture or use the camera. Everything runs in the browser and nothing is uploaded.
